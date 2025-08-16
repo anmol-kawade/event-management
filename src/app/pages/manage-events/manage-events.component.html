@@ -1,0 +1,105 @@
+<div class="container my-5">
+  <!-- Page Header -->
+  <div class="page-header mb-4">
+    <div>
+      <h1 class="page-title">Manage Your Events</h1>
+      <p class="page-subtitle">Monitor, update, and review all your scheduled events from one place.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" routerLink="/create-event">
+        <i class="fas fa-plus me-2"></i>Create New Event
+      </button>
+    </div>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="action-bar mb-4">
+    <div class="view-toggles">
+      <button class="btn btn-view" [class.active]="currentView === 'list'" (click)="setView('list')">
+        <i class="fas fa-list me-2"></i>List
+      </button>
+      <button class="btn btn-view" [class.active]="currentView === 'calendar'" (click)="setView('calendar')">
+        <i class="fas fa-calendar-alt me-2"></i>Calendar
+      </button>
+    </div>
+    <div class="search-and-filter">
+      <div class="input-group">
+        <span class="input-group-text"><i class="fas fa-search"></i></span>
+        <input type="text" class="form-control" placeholder="Search events..." [(ngModel)]="searchTerm" (input)="filterEvents()">
+      </div>
+      <div class="dropdown">
+        <button class="btn btn-filter dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fas fa-filter me-2"></i>Filter
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="filterDropdown">
+          <li class="px-3 py-2 dropdown-header">Sort by</li>
+          <li>
+            <select class="form-select border-0" [(ngModel)]="sortOption" (change)="sortEvents()">
+              <option value="date">Date (Newest)</option>
+              <option value="name">Name (A-Z)</option>
+            </select>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div *ngIf="currentView === 'list'" class="event-list-container">
+    <div class="event-section">
+      <h5 class="section-title" data-bs-toggle="collapse" href="#upcomingEventsCollapse">
+        <i class="fas fa-chevron-down me-2"></i>UPCOMING ({{ filteredUpcomingEvents.length }})
+      </h5>
+      <div class="collapse show" id="upcomingEventsCollapse">
+        <div class="table-responsive">
+          <table class="table event-table">
+            <thead>
+              <tr>
+                <th>Event Name</th>
+                <th>Registrations</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let event of filteredUpcomingEvents">
+                <td>{{ event.name }}</td>
+                <td>{{ event.registrations }} / {{ event.capacity }}</td>
+                <td>{{ event.date | date:'MMM d, y' }}</td>
+                <td>{{ event.location }}</td>
+                <td><span class="badge status-upcoming">{{ event.status }}</span></td>
+                <td class="actions-cell">
+                  <button class="btn btn-sm btn-edit" [routerLink]="['/edit-event', event.id]" title="Edit Event">Edit</button>
+                  <div class="dropdown d-inline-block">
+                    <button class="btn btn-sm btn-actions" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="More options">
+                      <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li><a class="dropdown-item" href="#"><i class="fas fa-copy me-2"></i>Duplicate</a></li>
+                      <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-trash-alt me-2"></i>Delete</a></li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="filteredUpcomingEvents.length === 0">
+                <td colspan="6" class="text-center p-4">No upcoming events found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- Other sections would follow -->
+  </div>
+
+  <!-- CALENDAR VIEW -->
+  <div *ngIf="currentView === 'calendar'" class="calendar-placeholder">
+    <div class="text-center">
+      <i class="fas fa-calendar-alt fa-3x mb-3"></i>
+      <h4>Calendar View</h4>
+      <p class="text-muted">This is a placeholder for the event calendar.</p>
+    </div>
+  </div>
+</div>
