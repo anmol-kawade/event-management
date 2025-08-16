@@ -11,6 +11,7 @@ import { CheckInsComponent } from './pages/check-ins/check-ins.component';
 import { ReportsComponent } from './pages/reports/reports.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { HelpSupportComponent } from './pages/help-support/help-support.component';
+import { ProfileComponent } from './pages/profile/profile.component';
 
 export const routes: Routes = [
     {path: 'login', component: LoginComponent},
@@ -26,7 +27,8 @@ export const routes: Routes = [
             {path: 'check-ins', component: CheckInsComponent},
             {path: 'reports', component: ReportsComponent},
             {path: 'settings', component: SettingsComponent},
-            {path: 'support', component: HelpSupportComponent}
+            {path: 'support', component: HelpSupportComponent},
+            {path: 'profile', component: ProfileComponent}
         ]
     }
 ];
